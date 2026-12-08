@@ -514,4 +514,50 @@
   <span>WhatsApp</span>
 </a>
 <script defer src="assets/natal.js?v=20261123-4"></script>
+<script>
+(function () {
+  function lerValorPedido() {
+    var el = document.getElementById('summaryTotal2') || document.getElementById('summaryTotal');
+    if (!el) return 0;
+    var texto = (el.textContent || '').replace(/[^\d,]/g, '').replace(',', '.');
+    var num = parseFloat(texto);
+    return isNaN(num) ? 0 : num;
+  }
+
+  function dispararConversaoNatal(origem, incluirValor) {
+    if (typeof window.gtag !== 'function') return;
+    var params = {
+      origem_clique: origem,
+      transport_type: 'beacon'
+    };
+    if (incluirValor) {
+      var valor = lerValorPedido();
+      if (valor > 0) {
+        params.currency = 'BRL';
+        params.value = valor;
+      }
+    }
+    window.gtag('event', 'pedido_natal_whatsapp', params);
+  }
+
+  document.addEventListener('click', function (e) {
+    var alvo = e.target;
+    if (!alvo || !alvo.closest) return;
+
+    if (alvo.closest('button[onclick*="sendOrderToWhatsApp"]')) {
+      dispararConversaoNatal('pedido_carrinho', true);
+      return;
+    }
+
+    if (alvo.closest('.natal-whatsapp-float')) {
+      dispararConversaoNatal('whatsapp_flutuante', false);
+      return;
+    }
+
+    if (alvo.closest('.natal-footer-whatsapp')) {
+      dispararConversaoNatal('whatsapp_rodape', false);
+    }
+  }, true);
+})();
+</script>  
 </body></html>
