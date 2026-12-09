@@ -281,6 +281,13 @@
   ]
 }
 </script>
+<style>
+.natal-footer-info { max-width: 34rem; color: #38201d; }
+.natal-footer-info summary { cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+.natal-footer-info p { margin: .6rem 0; line-height: 1.5; }
+a.natal-whatsapp-float { box-shadow: none; }
+a.natal-whatsapp-float svg { display: block; width: 100%; height: 100%; }
+</style>
 </head><body class="bg-[#FAF7F2] text-[#38201D] antialiased selection:bg-[#C5A059] selection:text-white">
 
 <header class="natal-header sticky top-0 z-40 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-gray-200">
@@ -311,6 +318,10 @@
 <article class="natal-slide"><img alt="Salgados para Natal em Belford Roxo: empadão de frango com Catupiry, bolinho e risoles de bacalhau" data-relative-path="imagens/ceia26-22.jpg" decoding="async" fetchpriority="auto" loading="lazy" src="imagens/ceia26-22.jpg"/><h2 class="font-serif"><button onclick="openNatalPage('Salgados')" type="button">Salgados</button></h2></article>
 </div>
 <div class="natal-arrows"><button aria-label="Imagem anterior" onclick="moveNatalSlide(-1)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="m14.5 6-6 6 6 6"></path></svg></button><button aria-label="Próxima imagem" onclick="moveNatalSlide(1)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="m9.5 6 6 6-6 6"></path></svg></button></div>
+</section>
+<div class="ready-catalog"><div class="natal-title-download"><h2 class="font-serif">Natal 2026</h2><a download="" href="catalogos/cardapio-natal-2026.pdf">Baixar catálogo em PDF</a></div>
+<div class="ready-tools"><label>Filtrar por categoria<select id="natalCategory" onchange="renderNatalCatalog(this.value)"><option value="all">Todos os produtos</option></select></label><span aria-live="polite" id="natalProductsCountLabel"></span></div><div id="natalProductsGrid"><article><h3>Brownies Natalinos</h3><p>Embalagem de 7 × 7 cm.</p></article><article><h3>Pão de mel</h3><p>Recheio de doce de leite.</p></article><article><h3>Caixa de docinhos</h3><p>Brigadeiros de chocolate gourmet.</p></article><article><h3>Mini chocotone com gotas de chocolate</h3><p>Mini chocotone de 100 g para presentear.</p></article><article><h3>Mini chocotone recheado</h3><p>Mini chocotone recheado de 170 g.</p></article><article><h3>Guirlanda de chocolate</h3><p>Brownie de chocolate com brigadeiro de 50% cacau e brigadeiros de chocolate. 20 cm.</p></article><article><h3>Guirlanda de brownie</h3><p>Brownie de chocolate com brigadeiro de Ninho e Nutella, Kinder Bueno e brigadeiros de Ninho com Nutella. 20 cm.</p></article><article><h3>Rabanada tradicional</h3><p>Porção com 15 unidades.</p></article><article><h3>Rabanada recheada</h3><p>Escolha a porção e o recheio.</p></article><article><h3>Pudim de leite condensado</h3><p>Aproximadamente 1,3 kg.</p></article><article><h3>Pavê de limão</h3><p>Biscoito e mousse de limão.</p></article><article><h3>Pavê de maracujá com chocolate</h3><p>Mousse de maracujá e ganache de chocolate ao leite.</p></article><article><h3>Bombom de uva</h3><p>Creme de Ninho, uvas verdes e ganache de chocolate.</p></article><article><h3>Travessa brownie com morangos</h3><p>Brownie, creme de Ninho, morangos e chantininho.</p></article><article><h3>Banoffee</h3><p>Base de biscoito, doce de leite, creme de Ninho, banana caramelada e chantilly.</p></article><article><h3>Bolo gelado de abacaxi</h3><p>Massa branca com recheio de abacaxi, chantilly, abacaxi e cerejas.</p></article><article><h3>Bolo natalino</h3><p>Bolo de 10 fatias com topper.</p></article><article><h3>Kit festa natalino</h3><p>Bolo no acetato com topper de 15 cm (aprox. 1 kg), 60 salgadinhos e 25 docinhos.</p></article><article><h3>Salgadinhos</h3><p>Coxinha, bolinha de queijo, enroladinho de queijo com presunto, kibe e aipim com carne.</p></article><article><h3>Risoles de bacalhau</h3><p>Porções de 50 ou 100 unidades.</p></article><article><h3>Bolinho de bacalhau</h3><p>Escolha a porção.</p></article><article><h3>Empadão de frango com Catupiry</h3><p>Escolha o tamanho do empadão.</p></article></div></div>
+<section class="max-w-4xl mx-auto px-4 sm:px-6 mt-12 mb-4 space-y-3" aria-labelledby="faqNatalTitle">
   <div class="text-center mb-5">
     <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8B6A48]">Dúvidas frequentes</span>
     <h2 id="faqNatalTitle" class="font-serif text-2xl sm:text-3xl font-bold text-[#38201D] mt-1">
@@ -593,9 +604,12 @@
 </div>
 </main>
 
-<footer class="mt-16 border-t border-[#E6DCCF] bg-white"><div class="max-w-7xl mx-auto px-4 sm:px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-3"><div class="flex items-center gap-3"><span class="am-seal" aria-hidden="true"></span><span class="font-serif text-lg">Andressa Meireles <span class="italic">Confeitaria</span></span></div><a class="natal-footer-whatsapp" href="https://wa.me/5521981541545?text=Ol%C3%A1%2C%20Andressa!%20Vim%20pelo%20cat%C3%A1logo%20de%20Natal%202026%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida." target="_blank" rel="noopener noreferrer">Fale pelo WhatsApp ↗</a><p class="text-[11px] text-[#6E5034]">© 2026 Andressa Meireles Confeitaria · Catálogo exclusivo de Natal</p></div></footer>
+<footer class="mt-16 border-t border-[#E6DCCF] bg-white"><div class="max-w-7xl mx-auto px-4 sm:px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-3"><div class="flex items-center gap-3"><span class="am-seal" aria-hidden="true"></span><span class="font-serif text-lg">Andressa Meireles <span class="italic">Confeitaria</span></span></div><details class="natal-footer-info"><summary>Sobre as encomendas de Natal</summary><p>Encomendas de Natal 2026 em <strong>Belford Roxo e Baixada Fluminense</strong>: sobremesas na travessa, rabanadas tradicionais e recheadas, empadão de frango com Catupiry, bolos natalinos, chocotones e presentes artesanais. Pedidos até <strong>22/12</strong> (vagas limitadas).</p></details><a class="natal-footer-whatsapp" href="https://wa.me/5521981541545?text=Ol%C3%A1%2C%20Andressa!%20Vim%20pelo%20cat%C3%A1logo%20de%20Natal%202026%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida." target="_blank" rel="noopener noreferrer">Fale pelo WhatsApp ↗</a><p class="text-[11px] text-[#6E5034]">© 2026 Andressa Meireles Confeitaria · Catálogo exclusivo de Natal</p></div></footer>
 <a class="natal-whatsapp-float" href="https://wa.me/5521981541545?text=Ol%C3%A1%2C%20Andressa!%20Vim%20pelo%20cat%C3%A1logo%20de%20Natal%202026%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida." target="_blank" rel="noopener noreferrer" aria-label="Conversar com Andressa pelo WhatsApp" title="Fale pelo WhatsApp">
-  <img src="assets/whatsapp-3d.svg" alt="" aria-hidden="true" width="72" height="72" decoding="async">
+  <svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" width="72" height="72">
+    <path fill="#25D366" stroke="#fff" stroke-width="1.3" d="M16 1.5a14.4 14.4 0 0 0-12.5 21.5L1.6 30.5l7.8-2A14.4 14.4 0 1 0 16 1.5Z"/>
+    <path fill="#fff" d="M10.1 7.8c-.5 0-1 .2-1.4.6-.6.7-1.3 1.6-1.3 3.2 0 1.8 1.2 3.8 2.9 5.9 2.2 2.7 5.2 5 9.2 6.1 1.4.4 2.6.2 3.5-.4.8-.5 1.5-1.7 1.5-2.8 0-.3-.2-.5-.5-.6l-3.7-1.8c-.4-.2-.7-.1-.9.2l-1.4 1.7c-.2.3-.5.3-.9.1-2.3-1-4.2-2.5-5.6-4.7-.2-.3-.2-.5.1-.8l1.1-1.4c.2-.3.3-.6.1-1l-1.5-3.7c-.2-.5-.5-.6-1.2-.6Z"/>
+  </svg>
   <span>WhatsApp</span>
 </a>
 <script defer src="assets/natal.js?v=20261208-ads"></script>
