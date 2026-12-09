@@ -71,8 +71,13 @@ function sendOrderToWhatsApp() {
     const orderNum = orderField('finalOrderNumber').innerText;
     const itemsText = cart.map(i => '• *' + i.name + '* ' + (i.qty > 1 ? '(' + i.qty + 'x)' : '') + '\n  _' + i.details + '_\n  Valor: R$ ' + (i.price * i.qty).toFixed(2).replace('.', ',')).join('\n\n');
     const text = ['Olá, Andressa! Quero encomendar para o Natal 2026. Pedido ' + orderNum, 'Cliente: ' + name + ' (' + phone + ')', itemsText, natalSummary()].join('\n\n');
-    (window.dataLayer ||= []).push({event: 'pedido_natal_whatsapp'});
     window.open('https://wa.me/5521981541545?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    if (typeof window.gtag === 'function') {
+        const cents = cart.reduce((total, item) => total + Math.round(item.price * 100) * item.qty, 0);
+        window.gtag('event', 'pedido_natal_whatsapp', {
+            origem_clique: 'pedido_carrinho', value: cents / 100, currency: 'BRL', transport_type: 'beacon'
+        });
+    }
 }
 
         function resolveImgUrl(src) {
