@@ -498,7 +498,7 @@
 </div>
 <div class="text-left text-sm space-y-3" hidden="" id="natalReview">
 <p id="natalReviewText" style="white-space:pre-line"></p>
-<button class="text-xs font-bold" onclick="if (!natalOrdersOpen()) return; orderField('checkoutStep3').classList.add('hidden'); orderField('step3Indicator').classList.remove('text-[#38201D]', 'border-b-2', 'border-[#C5A059]'); goToCheckoutStep2()" type="button">← Editar pedido</button>
+<button class="text-xs font-bold" onclick="history.back()" type="button">← Editar pedido</button>
 </div>
 
 <button class="w-full bg-green-600 hover:bg-green-700 text-white py-4 rounded-none font-bold text-base shadow-lg flex items-center justify-center gap-3" onclick="sendOrderToWhatsApp()">
@@ -560,4 +560,105 @@
   }, true);
 })();
 </script>  
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const originalSwitch = window.switchView;
+  if (typeof originalSwitch !== 'function') return;
+  const category = document.getElementById('natalCategory');
+  const key = 'natalNavigation';
+  const catalog = () => ({ view: 'natal', category: category.value || 'all' });
+  const entry = () => history.state?.[key];
+  const stateWith = route => ({ ...history.state, [key]: route });
+  const cartRoute = step => ({ view: 'checkout', step });
+  let restoring = false;
+  let transition = 0;
+
+  function visit(route) {
+    if (restoring) return;
+    const previous = entry();
+    if (previous?.view === route.view && previous.product === route.product &&
+        previous.category === route.category && previous.step === route.step) return;
+    if (previous) history.replaceState(stateWith({ ...previous, y: window.scrollY }), '');
+    history.pushState(stateWith(route), '');
+  }
+
+  // The catalog switches sections after its loader animation.
+  let onShown;
+  window.switchView = function(view, callback) {
+    if (view === 'product-detail') visit({ view, product: currentDetailProductId });
+    if (view === 'checkout') visit(cartRoute(1));
+    if (view === 'natal') visit(catalog());
+    const version = ++transition;
+    const restorePosition = onShown;
+    onShown = undefined;
+    originalSwitch(view, () => {
+      if (version !== transition) return;
+      if (callback) callback();
+      if (restorePosition) restorePosition();
+    });
+  };
+
+  category.addEventListener('change', () => {
+    if (entry()?.view === 'natal') history.replaceState(stateWith(catalog()), '');
+  });
+
+  const showForm = window.goToCheckoutStep2;
+  window.goToCheckoutStep2 = function() {
+    showForm();
+    if (!document.getElementById('checkoutStep2').classList.contains('hidden')) {
+      visit(cartRoute(2));
+    }
+  };
+  const showCart = window.goToCheckoutStep1;
+  window.goToCheckoutStep1 = function() {
+    if (entry()?.step === 2) history.back();
+    else showCart();
+  };
+  const review = window.submitOrder;
+  window.submitOrder = function(event) {
+    review(event);
+    if (!document.getElementById('checkoutStep3').classList.contains('hidden')) {
+      visit(cartRoute(3));
+    }
+  };
+
+  function restore(route) {
+    restoring = true;
+    try {
+      onShown = () => {
+        if (route.view === 'checkout' && route.step > 1) {
+          const accepted = document.getElementById('natalAccept');
+          const wasAccepted = accepted.checked;
+          showForm();
+          accepted.checked = wasAccepted;
+          let step = document.getElementById('checkoutStep2').classList.contains('hidden') ? 1 : 2;
+          if (step === 2 && route.step === 3 && document.getElementById('orderForm').checkValidity()) {
+            const number = document.getElementById('finalOrderNumber').innerText;
+            review(new Event('submit', { cancelable: true }));
+            document.getElementById('finalOrderNumber').innerText = number;
+            step = 3;
+          }
+          if (step !== route.step) history.replaceState(stateWith(cartRoute(step)), '');
+        }
+        window.scrollTo({ top: route.y || 0, behavior: 'instant' });
+      };
+      if (route.view === 'product-detail' && currentDetailProductId !== route.product) {
+        openProductDetailPage(route.product);
+      } else {
+        if (route.view === 'natal') renderNatalCatalog(route.category || 'all');
+        window.switchView(route.view);
+      }
+    } finally {
+      restoring = false;
+    }
+  }
+
+  const initial = entry();
+  if (initial) restore(initial);
+  else history.replaceState(stateWith(catalog()), '');
+  window.addEventListener('popstate', event => {
+    if (event.state?.[key]) restore(event.state[key]);
+  });
+});
+</script>
 </body></html>
