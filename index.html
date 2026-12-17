@@ -312,7 +312,29 @@ body a.natal-whatsapp-float svg{filter:none}
 .am-sem-estoque>div:not(#pdCodeBadge),.am-sem-estoque>button{display:none!important}
 #am-aviso-estoque{padding:12px;margin:10px 0;color:#751e24;background:#fff3df;border-left:3px solid #751e24}
 </style>
-</head><body class="bg-[#FAF7F2] text-[#38201D] antialiased selection:bg-[#C5A059] selection:text-white">
+<style>
+a.am-direct{display:flex;align-items:center;justify-content:center;margin-top:10px;min-height:44px;padding:10px 6px;background:#126247;color:#fff;border-radius:7px;text-align:center;font:600 14px/1.25 system-ui,sans-serif;text-decoration:none}
+a.am-direct[hidden]{display:none!important}
+a.am-direct:hover{background:#0b4835}
+a.am-direct:focus-visible{outline:3px solid #8b522c;outline-offset:2px}
+#natalProductsGrid a.am-direct{margin-top:auto;font-size:clamp(12px,3.25vw,14px)}
+#natalProductsGrid>article{aspect-ratio:3/4}
+#natalProductsGrid .text-center p{color:#574139}
+#natalProductsGrid .text-center h3{min-height:2.4em}
+#natalProductsCountLabel{display:inline-block;min-width:6.7em;font-size:13px;text-align:right}
+#natalCategory{width:min(62vw,270px)}
+.natal-track .natal-slide{aspect-ratio:3/1}
+#view-natal .natal-title-download{margin-bottom:8px}
+#view-natal .natal-title-download h2{margin:0;font-size:clamp(26px,4vw,44px)}
+#view-natal .ready-tools{margin-bottom:12px}
+@media(max-width:650px){
+ #view-natal .natal-title-download a{font-size:12px;padding:9px}
+ #view-natal .natal-title-download{gap:6px}
+ #view-natal .ready-catalog{padding-top:12px}
+ #view-natal .ready-tools{gap:4px}
+ .natal-track .natal-slide{aspect-ratio:16/9}
+}
+</style></head><body class="bg-[#FAF7F2] text-[#38201D] antialiased selection:bg-[#C5A059] selection:text-white">
 
 <header class="natal-header sticky top-0 z-40 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-gray-200">
   <div class="natal-header-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
@@ -337,7 +359,7 @@ body a.natal-whatsapp-float svg{filter:none}
 <div id="am-prazo">Agenda fecha terça, 22/12</div>
 <!-- Banner Editorial Natal 2026 -->
 <section aria-label="Destaques de Natal" aria-roledescription="carrossel" class="natal-carousel">
-<div aria-label="Imagens do cardápio" class="natal-track" id="natalSlides" tabindex="0"><article class="natal-slide"><img alt="Cardápio de Natal 2026 da Andressa Meireles Confeitaria em Belford Roxo, RJ" class="absolute inset-0 w-full h-full object-cover" data-relative-path="imagens/banner-natal-2026.jpg" fetchpriority="high" id="natalBannerImg" loading="eager" src="imagens/banner-natal-2026.jpg"/><h1 class="font-serif"><button onclick="openNatalPage('all')" type="button">Cardápio de Natal 2026</button></h1></article>
+<div aria-label="Imagens do cardápio" class="natal-track" id="natalSlides" tabindex="0"><article class="natal-slide"><img alt="Cardápio de Natal 2026 da Andressa Meireles Confeitaria em Belford Roxo, RJ" class="absolute inset-0 w-full h-full object-cover" data-relative-path="imagens/banner-natal-2026.jpg" fetchpriority="high" id="natalBannerImg" width="1600" height="900" loading="eager" src="imagens/banner-natal-2026.jpg"/><h1 class="font-serif"><button onclick="openNatalPage('all')" type="button">Cardápio de Natal 2026</button></h1></article>
 <article class="natal-slide"><img alt="Presentes de Natal artesanais em Belford Roxo: brownies natalinos, pão de mel e mini chocotones" data-relative-path="imagens/ceia26-01.jpg" decoding="async" fetchpriority="auto" loading="lazy" src="imagens/ceia26-01.jpg"/><h2 class="font-serif"><button onclick="openNatalPage('Presentes de Natal')">Presentes de Natal</button></h2></article>
 <article class="natal-slide"><img alt="Sobremesas para ceia de Natal em Belford Roxo: pudim, pavê, banoffee, bombom de uva e rabanadas" data-relative-path="imagens/ceia26-11.jpg" decoding="async" fetchpriority="auto" loading="lazy" src="imagens/ceia26-11.jpg"/><h2 class="font-serif"><button onclick="openNatalPage('Sobremesas da ceia')">Sobremesas da ceia</button></h2></article>
 <article class="natal-slide"><img alt="Salgados para Natal em Belford Roxo: empadão de frango com Catupiry, bolinho e risoles de bacalhau" data-relative-path="imagens/ceia26-22.jpg" decoding="async" fetchpriority="auto" loading="lazy" src="imagens/ceia26-22.jpg"/><h2 class="font-serif"><button onclick="openNatalPage('Salgados')" type="button">Salgados</button></h2></article>
@@ -580,17 +602,17 @@ body a.natal-whatsapp-float svg{filter:none}
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8" id="checkoutStep2">
 <div class="lg:col-span-2 space-y-6">
 <div class="bg-white p-6 sm:p-8 rounded-none border border-gray-200 shadow-sm">
-<h2 class="font-serif text-2xl font-bold text-[#38201D] mb-6">Detalhes da Compra &amp; Pré-Cadastro</h2>
+<h2 class="font-serif text-2xl font-bold text-[#38201D] mb-6">Dados para a retirada ou coleta</h2>
 <form class="space-y-4" id="orderForm" onsubmit="submitOrder(event)">
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-<div><label class="block text-xs font-bold uppercase text-[#38201D]/70 mb-1">Nome Completo *</label><input class="w-full bg-[#FAF7F2] border border-gray-200 rounded-none px-4 py-3 text-sm outline-none" id="clientName" required="" type="text"/></div>
-<div><label class="block text-xs font-bold uppercase text-[#38201D]/70 mb-1">WhatsApp / Celular *</label><input class="w-full bg-[#FAF7F2] border border-gray-200 rounded-none px-4 py-3 text-sm outline-none" id="clientPhone" required="" type="tel"/></div>
+<div><label class="block text-xs font-bold uppercase text-[#38201D]/70 mb-1">Nome Completo *</label><input class="w-full bg-[#FAF7F2] border border-gray-200 rounded-none px-4 py-3 text-sm outline-none" id="clientName" autocomplete="name" required="" type="text"/></div>
+<div><label class="block text-xs font-bold uppercase text-[#38201D]/70 mb-1">WhatsApp / Celular *</label><input class="w-full bg-[#FAF7F2] border border-gray-200 rounded-none px-4 py-3 text-sm outline-none" id="clientPhone" autocomplete="tel" inputmode="tel" required="" type="tel"/></div>
 </div>
 
 <fieldset class="space-y-4 text-sm" disabled="" hidden="" id="natalOrderFields">
 <legend class="font-serif text-xl font-bold">Encomenda de Natal 2026</legend>
 <p>Pedidos até terça-feira, 22/12, enquanto houver vagas. O ateliê confirmará o horário pelo WhatsApp. Os produtos acompanham embalagem pronta para ir à mesa.</p>
-<label class="block text-sm font-semibold">Como deseja receber?<select class="w-full bg-[#FAF7F2] border border-gray-200 rounded-none px-4 py-3 text-sm outline-none" id="natalMode" onchange="updateNatalFields()" required=""><option value="">Selecione</option><option value="retirada">Retirada no ateliê em Belford Roxo</option><option value="Uber Flash">Uber Flash — Carro</option><option value="99 Entregas">99 Entregas — Carro</option></select></label>
+<label class="block text-sm font-semibold">Como deseja receber?<select class="w-full bg-[#FAF7F2] border border-gray-200 rounded-none px-4 py-3 text-sm outline-none" id="natalMode" onchange="updateNatalFields()" required=""><option value="">Selecione</option><option value="retirada" selected>Retirada no ateliê em Belford Roxo</option><option value="Uber Flash">Uber Flash — Carro</option><option value="99 Entregas">99 Entregas — Carro</option></select></label>
 <p id="natalReceivingTerms"></p>
 <label hidden="" id="natalAddressLabel">Endereço de entrega<input class="w-full bg-[#FAF7F2] border border-gray-200 rounded-none px-4 py-3 text-sm outline-none" id="natalAddress"/></label>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -603,7 +625,7 @@ body a.natal-whatsapp-float svg{filter:none}
 </fieldset>
 <div class="pt-4 border-t border-gray-200 flex items-center justify-between">
 <button class="text-xs font-bold text-[#38201D]" onclick="goToCheckoutStep1()" type="button">← Voltar</button>
-<button class="bg-[#38201D] hover:bg-[#C5A059] text-white px-8 py-4 rounded-none font-bold text-sm shadow-lg" type="submit">Gerar PIX &amp; Finalizar ➔</button>
+<button class="bg-[#38201D] hover:bg-[#C5A059] text-white px-8 py-4 rounded-none font-bold text-sm shadow-lg" type="submit">Conferir pedido ➔</button>
 </div>
 </form>
 </div>
@@ -643,6 +665,171 @@ body a.natal-whatsapp-float svg{filter:none}
   </svg>
   <span>WhatsApp</span>
 </a>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ if(typeof natalCatalog==='undefined'||typeof renderNatalCatalog!=='function')return;
+ const el=id=>document.getElementById(id);
+ // A ordem muda por grupo, mantendo os filtros, preços e a sacola.
+ const focusKey=new URLSearchParams(location.search).get('foco');
+ const ordersByFocus=new Map([
+   ['sobremesas',['10','14','12','15','11','13','16','17','06','07','08','09']],
+   ['salgados',['22','21','19','20','18']],
+   ['rabanadas',['08','09']],
+   ['empresas',['04','02','03','05']],
+   ['presentes',['04','05','02','03']],
+   ['bolos',['17','18','16','06']],
+   ['bacalhau',['21','20','22','19']]
+ ]);
+ const defaultOrder=['10','22','14','21','08','19','12','09','15','11','13','06','07','16','20','17','18','04','05','02','03','01'];
+ const rank=[...new Set([...(ordersByFocus.get(focusKey)||[]),...defaultOrder])].map(n=>'CEIA26-'+n);
+ const priority=p=>p.inStock===false?999:rank.includes(p.id)?rank.indexOf(p.id):100;
+ const source=new URLSearchParams(location.search);
+ const paid=/^(google|googleads)$/i.test(source.get('utm_source')||'')&&/^(paid|cpc|ppc)$/i.test(source.get('utm_medium')||'')||['gclid','gbraid','wbraid'].some(k=>source.has(k));
+ const hello=paid?'Oi, Andressa! Vi seu anúncio de Natal no Google. ':'Oi, Andressa! Vi o cardápio de Natal no site. ';
+ const wa=msg=>'https://wa.me/5521981541545?text='+encodeURIComponent(hello+msg);
+ const track=(name,fields)=>{if(typeof gtag==='function')gtag('event',name,{...fields,foco_cardapio:ordersByFocus.has(focusKey)?focusKey:'geral'})};
+ const trackItem=(name,p,quantity=1,price=p.price)=>track(name,{currency:'BRL',value:Number((price*quantity).toFixed(2)),items:[{item_id:p.id,item_name:p.name,quantity,price}]});
+ const closed=()=>Date.now()>=Date.parse('2026-12-23T00:00:00-03:00');
+ function link(label,origin){
+   const a=document.createElement('a');
+   a.className='am-direct';a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;
+   a.dataset.position=origin;
+   a.href=wa('Pode me ajudar a escolher?');
+   return a;
+ }
+ function itemHref(p,extra=''){
+   return wa('Tenho interesse em '+p.name+extra+'. Ainda tem disponibilidade para retirada em Belford Roxo?');
+ }
+ const delayed=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting){
+    const img=entry.target;
+    img.src=img.dataset.waitSrc;delete img.dataset.waitSrc;delayed.unobserve(img);
+  }
+ },{rootMargin:'650px 0px'}):null;
+ const render=window.renderNatalCatalog;
+ window.renderNatalCatalog=function(...args){
+   delayed?.disconnect();
+   const mobile=matchMedia('(hover: none), (pointer: coarse)').matches;
+   const originals=new Map();
+   if(mobile)for(const p of natalCatalog)if(p.imageHover){originals.set(p,p.imageHover);p.imageHover=p.image}
+   try{render.apply(this,args)}finally{originals.forEach((url,p)=>p.imageHover=url)}
+   const grid=el('natalProductsGrid');
+   const cards=[];
+   for(const card of [...grid.children]){
+     const id=card.querySelector('[onclick]')?.getAttribute('onclick')?.match(/CEIA26-\d+/)?.[0];
+     const p=natalCatalog.find(t=>t.id===id);
+     if(!p)continue;
+     const photo=card.querySelector('img')?.parentElement;
+     const caption=card.querySelector('.text-center p');
+     if(caption&&p.options?.length&&['22','21','19','20','09','14','12','15','11','13','16'].includes(p.id.slice(-2))){
+       const first=p.options[0].label;
+       caption.textContent=first;
+       caption.style.cssText='display:block;white-space:normal;font-size:13px;line-height:1.35;color:#52362c';
+     }
+     if(photo){
+       photo.style.aspectRatio='3/4';
+       if(mobile){
+         photo.querySelectorAll('img')[1]?.remove();
+         photo.querySelector('img').classList.remove('group-hover:opacity-0');
+       }
+     }
+     if(p.inStock!==false&&!closed()){
+       const a=link('Pedir no WhatsApp','produto_catalogo');
+       a.setAttribute('aria-label','Pedir '+p.name+' no WhatsApp');
+       a.href=itemHref(p);a.dataset.code=p.id;
+       card.append(a);
+     }
+     cards.push([card,p]);
+   }
+   cards.sort((a,b)=>priority(a[1])-priority(b[1])).forEach(([card],i)=>{
+     if(delayed&&i>=4)for(const img of card.querySelectorAll('img')){
+      img.dataset.waitSrc=img.getAttribute('src');img.removeAttribute('src');delayed.observe(img);
+     }
+     grid.append(card);
+   });
+ };
+ const detail=link('Consultar este produto no WhatsApp','produto_detalhe');
+ el('pdShortDesc').after(detail);
+ const open=window.openProductDetailPage;
+ window.openProductDetailPage=function(id,...rest){
+   const result=open.call(this,id,...rest);
+   const p=natalCatalog.find(x=>x.id===id);
+   detail.hidden=!p||p.inStock===false||closed();
+   if(p){detail.dataset.code=p.id;detail.href=itemHref(p);trackItem('view_item',p)}
+   return result;
+ };
+ for(const [selector,where] of [['button[onclick="goToCheckoutStep2()"]','sacola'],['#orderForm','cadastro']]){
+   const a=link('Finalizar com a Andressa pelo WhatsApp',where);
+   document.querySelector(selector).after(a);
+ }
+ const sync=()=>{
+   const blocked=closed()||!cart.length||cart.some(i=>natalCatalog.some(p=>p.inStock===false&&(p.name===i.name||i.details?.includes('#'+p.id))));
+   for(const a of document.querySelectorAll('[data-position="sacola"],[data-position="cadastro"]')){
+     a.hidden=blocked;
+     if(!blocked)a.href=wa('Pode confirmar a disponibilidade destes itens?\n\n'+cart.map(i=>i.qty+' × '+i.name+' '+(i.details||'').split(' · ').slice(1,3).join(' · ')).join('\n')+'\n\nQuero combinar a retirada e o sinal.');
+   }
+ };
+ new MutationObserver(sync).observe(el('cartCountBadge'),{childList:true,subtree:true});
+ document.addEventListener('click',e=>{
+   const a=e.target.closest('.am-direct');
+   if(!a)return;
+   if(closed()){e.preventDefault();showToast('As encomendas de Natal encerraram em 22/12.');return}
+   if(a===detail){
+     const p=natalCatalog.find(x=>x.id===a.dataset.code);
+     const pack=p?.options?.[document.querySelector('#pdNatalPack input:checked')?.value]?.label;
+     const flavor=document.querySelector('#pdNatalFlavor input:checked')?.value;
+     if(p)a.href=itemHref(p,[pack,flavor].filter(Boolean).map(s=>' · '+s).join(''));
+   }
+   track('contato_natal_whatsapp',{origem_clique:a.dataset.position,produto:a.dataset.code||'sacola',transport_type:'beacon'});
+ },true);
+ for(const fn of ['addProductFromDetailToBag','addNatalItemQuickToBag']){
+   const original=window[fn];
+   window[fn]=function(...args){
+     const n=cart.length;
+     const result=original.apply(this,args);
+     if(cart.length>n){
+       const last=cart[cart.length-1],p=natalCatalog.find(x=>x.name===last.name);
+       if(p)trackItem('add_to_cart',p,last.qty,last.price);
+     }
+     return result;
+   };
+ }
+ document.querySelector('button[onclick="goToCheckoutStep2()"]').addEventListener('click',()=>{
+   if(!el('checkoutStep2').classList.contains('hidden')){
+     track('begin_checkout',{currency:'BRL',value:natalAmounts().total.replace(/[^0-9]/g,'')/100,items:cart.map(i=>({item_name:i.name,quantity:i.qty,price:i.price}))});
+     window.scrollTo({top:0,behavior:'instant'});
+   }
+ });
+ el('orderForm').addEventListener('submit',()=>{
+   if(!el('checkoutStep3').classList.contains('hidden')){
+     track('conferencia_natal',{etapa:'resumo'});
+     window.scrollTo({top:0,behavior:'instant'});
+   }
+ });
+ const float=document.querySelector('.natal-whatsapp-float');
+ if(paid&&!closed())for(const a of [float,document.querySelector('#am-atendimento a')])a.href=wa('Pode me ajudar a escolher e combinar a retirada?');
+ let scheduled=false;
+ function keepClear(){
+   if(scheduled)return;
+   scheduled=true;
+   requestAnimationFrame(()=>{
+     scheduled=false;
+     const rect=float.getBoundingClientRect();
+     const base=innerHeight-parseFloat(getComputedStyle(float).bottom);
+     let bottom=base;
+     for(const box of Array.from(document.querySelectorAll('.am-direct, #am-atendimento, .natal-cart, #natalProductsGrid .text-center, #pdAddToBagBtn, #view-checkout button, #orderForm input, #orderForm select, .natal-arrows button, .natal-title-download, .ready-tools'),n=>n.getBoundingClientRect()).filter(r=>r.width&&r.right>rect.left-4).sort((a,b)=>b.bottom-a.bottom)){
+       if(box.bottom>bottom-rect.height-4&&box.top<bottom+4)bottom=box.top-6;
+     }
+     float.style.transform='translateY('+Math.min(0,Math.max(90+rect.height,bottom)-base)+'px)';
+   });
+ }
+ addEventListener('scroll',keepClear,{passive:true});addEventListener('resize',keepClear);
+ new MutationObserver(keepClear).observe(el('appContent'),{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden']});
+ keepClear();
+ if(closed())el('am-prazo').textContent='Encomendas de Natal encerradas';
+ sync();
+});
+</script>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
  if(typeof natalCatalog==='undefined')return;
